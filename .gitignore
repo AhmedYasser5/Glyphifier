@@ -1,0 +1,14 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+.DS_Store
+
+# Build output — matches at any depth (app/build, build, ...)
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific SDK location
+local.properties

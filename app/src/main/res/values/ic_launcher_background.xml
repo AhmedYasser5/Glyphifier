@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the app's own background, so the icon and the first screen read as one thing. -->
+    <color name="ic_launcher_background">#060606</color>
+</resources>

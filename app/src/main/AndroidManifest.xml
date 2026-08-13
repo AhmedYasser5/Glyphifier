@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Required by the Glyph Matrix SDK. No API key is needed. -->
+    <uses-permission android:name="com.nothing.ketchum.permission.ENABLE" />
+
+    <!-- Held while animating so the CPU does not sleep mid-GIF with the screen off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!--
+        Lets the rule editor list launchable apps. Narrower than QUERY_ALL_PACKAGES, which
+        Play restricts.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- Asked for from the Setup tab, never at launch. The listener is bound by the system either
+         way; this only stops the phone deferring or freezing playback while it is idle, which is
+         exactly when a glyph is worth seeing. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:name=".GlyphifierApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Glyphifier"
+        tools:targetApi="33">
+
+        <!--
+          adjustResize is required, not a preference.
+
+          Unset, this resolved to `adjust=pan` (confirmed with `dumpsys window windows`), where the
+          system slides the whole window up to reveal the focused field. Compose then applied the
+          IME inset on top of that, so both moved the content and a focused text field ended up far
+          above the keyboard with a band of empty screen between them.
+
+          With edge-to-edge (`decorFitsSystemWindows=false`) adjustResize does not physically resize
+          anything — it stops the panning and lets the IME arrive as an inset, which is what
+          `WindowInsets.ime` and `imePadding` are built to consume.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Registers a Glyph Toy. The system discovers it via the com.nothing.glyph.TOY
+            action and shows it under Settings > Glyph Interface > Glyph Toys.
+        -->
+        <service
+            android:name=".glyph.GlyphifierToyService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.nothing.glyph.TOY" />
+            </intent-filter>
+
+            <meta-data
+                android:name="com.nothing.glyph.toy.name"
+                android:resource="@string/toy_name" />
+            <meta-data
+                android:name="com.nothing.glyph.toy.image"
+                android:resource="@drawable/ic_toy_preview" />
+            <meta-data
+                android:name="com.nothing.glyph.toy.summary"
+                android:resource="@string/toy_summary" />
+            <!-- Opt in to the long-press event so playback can be toggled. -->
+            <meta-data
+                android:name="com.nothing.glyph.toy.longpress"
+                android:value="1" />
+        </service>
+
+        <!--
+            Needs "Notification access" granted in system settings before it runs at all.
+        -->
+        <service
+            android:name=".notify.GlyphNotificationListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

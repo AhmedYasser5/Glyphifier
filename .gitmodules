@@ -1,0 +1,3 @@
+[submodule "third_party/glyph-developer-kit"]
+	path = third_party/glyph-developer-kit
+	url = https://github.com/Nothing-Developer-Programme/Glyph-Developer-Kit.git
