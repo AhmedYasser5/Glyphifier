@@ -48,6 +48,27 @@ android {
     }
 }
 
+/**
+ * Names every APK `glyphifier.apk` rather than `app-<variant>-<buildtype>.apk`.
+ *
+ * The default name is the Gradle module's, which is `app` and says nothing to anyone downloading a
+ * release. Build types stay in separate directories, so one name across all of them collides with
+ * nothing.
+ *
+ * `VariantOutputImpl` is the cast this needs: `VariantOutput` exposes the version code and name but
+ * not the file name, so there is no public accessor to use instead. If an AGP upgrade breaks this,
+ * the failure is a compile error here rather than anything silent.
+ */
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            (output as? com.android.build.api.variant.impl.VariantOutputImpl)
+                ?.outputFileName
+                ?.set("glyphifier.apk")
+        }
+    }
+}
+
 dependencies {
     // Nothing's Glyph Matrix SDK. No API key required, and pinned as a submodule rather than
     // vendored into this repo — it is their binary, not ours to redistribute. Run

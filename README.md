@@ -69,7 +69,7 @@ git submodule update --init      # if you already cloned without it
 ```
 
 ```bash
-./gradlew assembleDebug        # APK at app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleDebug        # APK at app/build/outputs/apk/debug/glyphifier.apk
 ./gradlew testDebugUnitTest    # the whole unit suite, no device needed
 ./gradlew lint
 ```
@@ -84,7 +84,7 @@ and serialization plugins match it.
 ## Running it
 
 ```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/debug/glyphifier.apk
 
 # grant notification access without tapping through Settings
 adb shell cmd notification allow_listener \

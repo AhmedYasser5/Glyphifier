@@ -14,7 +14,9 @@ on a missing file path, which reads as a Gradle error rather than a missing depe
 
 ```bash
 git submodule update --init             # once per clone
-./gradlew assembleDebug                 # APK -> app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleDebug                 # APK -> app/build/outputs/apk/debug/glyphifier.apk
+                                        # every variant's APK is named glyphifier.apk; see
+                                        # the androidComponents block in app/build.gradle.kts
 ./gradlew testDebugUnitTest             # full unit suite
 ./gradlew testDebugUnitTest --tests '*RuleMatcherTest'                     # one class
 ./gradlew testDebugUnitTest --tests '*RuleMatcherTest.a blank keyword*'    # one test
@@ -24,7 +26,7 @@ git submodule update --init             # once per clone
 `adb` is not on PATH: use `~/Android/Sdk/platform-tools/adb`.
 
 ```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/debug/glyphifier.apk
 adb logcat -s GlyphNotify:D Glyphifier:D GlyphifierToy:D GlyphMatrixManager:D
 ```
 
